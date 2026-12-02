@@ -3,7 +3,8 @@ const C = window.CONFIG;
 const waReady = /^\d{8,15}$/.test(C.WHATSAPP);
 const wa = t => "https://wa.me/" + C.WHATSAPP + (t ? "?text=" + encodeURIComponent(t) : "");
 const fab = $("fab");
-if (fab && waReady) { fab.href = wa(""); fab.target = "_blank"; fab.rel = "noopener noreferrer"; }
+const FAB_MSG = "Hello Detail Baaz, I'm interested in doorstep car detailing.\n\nCar (make and model): \nPackage (Golf Interior / Exterior / Both): \nLocation: \nPreferred date: ";
+if (fab && waReady) { fab.href = wa(FAB_MSG); fab.target = "_blank"; fab.rel = "noopener noreferrer"; }
 document.querySelectorAll("[data-phone]").forEach(el => {
   var a = document.createElement("a"); a.href = "tel:+" + C.WHATSAPP; a.textContent = C.PHONE_DISPLAY;
   el.textContent = ""; el.appendChild(a);
