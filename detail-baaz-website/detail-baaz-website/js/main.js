@@ -4,9 +4,18 @@ const waReady = /^\d{8,15}$/.test(C.WHATSAPP);
 const wa = t => "https://wa.me/" + C.WHATSAPP + (t ? "?text=" + encodeURIComponent(t) : "");
 const fab = $("fab");
 if (fab && waReady) { fab.href = wa(""); fab.target = "_blank"; fab.rel = "noopener noreferrer"; }
-document.querySelectorAll("[data-phone]").forEach(el => { el.textContent = C.PHONE_DISPLAY; });
-document.querySelectorAll("[data-email]").forEach(el => { el.textContent = C.EMAIL; });
-document.querySelectorAll("[data-address]").forEach(el => { el.textContent = C.ADDRESS; });
+document.querySelectorAll("[data-phone]").forEach(el => {
+  var a = document.createElement("a"); a.href = "tel:+" + C.WHATSAPP; a.textContent = C.PHONE_DISPLAY;
+  el.textContent = ""; el.appendChild(a);
+});
+document.querySelectorAll("[data-email]").forEach(el => {
+  var a = document.createElement("a"); a.href = "mailto:" + C.EMAIL; a.textContent = C.EMAIL;
+  el.textContent = ""; el.appendChild(a);
+});
+document.querySelectorAll("[data-address]").forEach(el => {
+  if (!C.ADDRESS) { (el.closest(".contact-item") || el).classList.add("hidden"); }
+  else { el.textContent = C.ADDRESS; }
+});
 document.querySelectorAll("[data-year]").forEach(el => { el.textContent = new Date().getFullYear(); });
 const mb = $("menu"), mn = $("mnav");
 if (mb) mb.addEventListener("click", () => {
