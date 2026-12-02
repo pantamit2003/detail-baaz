@@ -137,3 +137,8 @@ input::placeholder,textarea::placeholder{color:#8e8e8e}
 .combo{transition:transform .3s ease,border-color .3s ease}
 .combo:hover{transform:translateY(-3px);border-color:var(--yellow)}
 .brand-word,.brand-case{text-transform:none}
+
+/* WhatsApp floating icon */
+.whatsapp{display:flex;align-items:center;justify-content:center;width:60px;height:60px;padding:0;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:transform .2s ease,background .2s ease}
+.whatsapp:hover{background:#20bd5a;transform:scale(1.08)}
+.whatsapp svg{width:32px;height:32px;fill:#fff}
