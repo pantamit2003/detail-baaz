@@ -136,3 +136,4 @@ input::placeholder,textarea::placeholder{color:#8e8e8e}
 .package-list li:hover:before{transform:scale(1.35)}
 .combo{transition:transform .3s ease,border-color .3s ease}
 .combo:hover{transform:translateY(-3px);border-color:var(--yellow)}
+.brand-word,.brand-case{text-transform:none}
